@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Seeker",
+  "description": "Quickly find Chrome bookmarks by keyword.",
+  "version": "0.1.0",
+  "permissions": [
+    "bookmarks",
+    "favicon"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Bookmark Seeker"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Open Bookmark Seeker"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookmark Seeker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app" aria-label="Bookmark Seeker">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h1>Bookmark Seeker</h1>
+          <p id="summary">Loading bookmarks</p>
+        </div>
+      </header>
+
+      <section class="search-panel">
+        <label class="search-label" for="searchInput">Search bookmarks</label>
+        <div class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M10.8 18.1a7.3 7.3 0 1 1 5.2-2.1l4 4a1.2 1.2 0 0 1-1.7 1.7l-4-4a7.2 7.2 0 0 1-3.5.9Zm0-2.4a4.9 4.9 0 1 0 0-9.8 4.9 4.9 0 0 0 0 9.8Z"></path>
+          </svg>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type title, folder, or URL">
+        </div>
+      </section>
+
+      <section class="results-wrap" aria-live="polite">
+        <ol id="results" class="results"></ol>
+        <div id="emptyState" class="state" hidden>
+          <strong>No matching bookmarks</strong>
+          <span>Try a shorter keyword or search by folder name.</span>
+        </div>
+        <div id="errorState" class="state error" hidden>
+          <strong>Could not read bookmarks</strong>
+          <span>Reload the extension from chrome://extensions and try again.</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Enter opens</span>
+        <span>Up/Down moves</span>
+      </footer>
+    </main>
+
+    <script type="module" src="dist/popup.js"></script>
+  </body>
+</html>

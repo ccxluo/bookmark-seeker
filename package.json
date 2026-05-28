@@ -1,0 +1,13 @@
+{
+  "name": "bookmark-seeker",
+  "version": "0.1.0",
+  "description": "Quickly find Chrome bookmarks by keyword.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test \"dist-test/tests/*.test.js\"",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {}
+}
+
