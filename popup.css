@@ -49,23 +49,24 @@ body {
 }
 
 .brand-mark {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   flex: 0 0 auto;
   border-radius: 8px;
-  background: #172033;
-  box-shadow: var(--shadow);
+  border: 1px solid rgba(31, 42, 68, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 249, 238, 0.9)),
+    #f7fbef;
+  box-shadow: 0 10px 26px rgba(31, 42, 68, 0.12);
 }
 
-.brand-mark span {
-  width: 16px;
-  height: 24px;
+.brand-mark img {
+  width: 34px;
+  height: 34px;
   display: block;
-  border-radius: 3px 3px 2px 2px;
-  background: linear-gradient(180deg, #ffffff 0%, #dce8ff 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+  object-fit: contain;
 }
 
 h1 {
