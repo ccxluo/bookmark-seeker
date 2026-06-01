@@ -1,4 +1,5 @@
 import { flattenBookmarks, getHostnameInitial, normalize, searchBookmarks } from "./core.js";
+import { SampleBookmarks } from "./sample-bookmarks.js";
 const MAX_RESULTS = 30;
 const searchInput = document.querySelector("#searchInput");
 const summary = document.querySelector("#summary");
@@ -11,29 +12,6 @@ if (!searchInput || !summary || !resultsList || !emptyState || !errorState) {
 let bookmarks = [];
 let visibleResults = [];
 let selectedIndex = 0;
-const previewBookmarks = [
-    {
-        id: "preview-1",
-        title: "Chrome Extensions Documentation",
-        url: "https://developer.chrome.com/docs/extensions",
-        path: "Work / Development",
-        dateAdded: Date.now() - 1000
-    },
-    {
-        id: "preview-2",
-        title: "MDN Web Docs",
-        url: "https://developer.mozilla.org",
-        path: "Work / Reference",
-        dateAdded: Date.now() - 2000
-    },
-    {
-        id: "preview-3",
-        title: "OpenAI Platform",
-        url: "https://platform.openai.com",
-        path: "AI / Tools",
-        dateAdded: Date.now() - 3000
-    }
-];
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -120,7 +98,7 @@ const loadBookmarks = async () => {
     try {
         const chromeBookmarks = globalThis.chrome?.bookmarks;
         if (!chromeBookmarks?.getTree) {
-            bookmarks = previewBookmarks;
+            bookmarks = SampleBookmarks;
             render();
             summary.textContent = "Preview data loaded";
             searchInput.focus();
