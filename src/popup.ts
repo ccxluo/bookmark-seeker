@@ -134,7 +134,9 @@ const openBookmark = (bookmark: BookmarkItem | undefined): void => {
 
 const moveSelection = (direction: number): void => {
   if (!visibleResults.length) return;
-  selectedIndex = (selectedIndex + direction + visibleResults.length) % visibleResults.length;
+  const nextIndex = Math.max(0, Math.min(selectedIndex + direction, visibleResults.length - 1));
+  if (nextIndex === selectedIndex) return;
+  selectedIndex = nextIndex;
   render();
   const selected = resultsList.querySelector(".is-selected");
   selected?.scrollIntoView({ block: "nearest" });
