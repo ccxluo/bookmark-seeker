@@ -73,6 +73,7 @@ const render = (): void => {
 
   resultsList.innerHTML = visibleResults.map((bookmark, index) => {
     const faviconUrl = getFaviconUrl(bookmark.url);
+    const pathLabel = bookmark.path ? escapeHtml(bookmark.path) : "Bookmarks";
 
     return `
       <li
@@ -88,7 +89,12 @@ const render = (): void => {
         <div class="result-main">
           <h2 class="title">${highlight(bookmark.title, query)}</h2>
           <div class="url">${highlight(bookmark.url, query)}</div>
-          <div class="path">${bookmark.path ? highlight(bookmark.path, query) : "Bookmarks"}</div>
+          <div class="path">
+            <svg class="path-icon" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M2.4 5.4h4l1.1 1.3h6.1v7H2.4Z"></path>
+            </svg>
+            <span class="path-text">${pathLabel}</span>
+          </div>
         </div>
       </li>
     `;
