@@ -4,7 +4,7 @@
     "module": "ES2022",
     "moduleResolution": "Bundler",
     "strict": true,
-    "outDir": "dist",
+    "outDir": "extension/dist",
     "rootDir": "src",
     "noEmitOnError": true,
     "skipLibCheck": true
@@ -13,4 +13,3 @@
     "src/**/*.ts"
   ]
 }
-
